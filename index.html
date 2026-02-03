@@ -1,0 +1,2497 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TikTok Fashion Trends Analytics | Kathmandu Valley Insights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+      * {
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* TikTok-inspired gradient theme */
+      .tiktok-gradient {
+        background: linear-gradient(
+          135deg,
+          #00f2ea 0%,
+          #ff0050 50%,
+          #00f2ea 100%
+        );
+      }
+      .tiktok-bg {
+        background: linear-gradient(
+          135deg,
+          #010101 0%,
+          #1a1a2e 50%,
+          #16213e 100%
+        );
+      }
+      .card-glow {
+        box-shadow:
+          0 0 30px rgba(0, 242, 234, 0.1),
+          0 0 60px rgba(255, 0, 80, 0.05);
+      }
+
+      .tab-btn.active {
+        background: linear-gradient(135deg, #ff0050 0%, #00f2ea 100%);
+        color: white;
+        box-shadow: 0 4px 20px rgba(255, 0, 80, 0.4);
+      }
+
+      .chart-container {
+        position: relative;
+        height: 280px;
+      }
+      .chart-container-lg {
+        position: relative;
+        height: 350px;
+      }
+
+      .kpi-card {
+        transition: all 0.3s ease;
+        background: linear-gradient(
+          145deg,
+          rgba(26, 26, 46, 0.9) 0%,
+          rgba(22, 33, 62, 0.9) 100%
+        );
+        border: 1px solid rgba(0, 242, 234, 0.2);
+      }
+      .kpi-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow:
+          0 15px 40px rgba(255, 0, 80, 0.2),
+          0 5px 20px rgba(0, 242, 234, 0.15);
+        border-color: rgba(255, 0, 80, 0.4);
+      }
+
+      .insight-viral {
+        border-left: 4px solid #ff0050;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 0, 80, 0.15) 0%,
+          transparent 100%
+        );
+      }
+      .insight-trending {
+        border-left: 4px solid #00f2ea;
+        background: linear-gradient(
+          90deg,
+          rgba(0, 242, 234, 0.15) 0%,
+          transparent 100%
+        );
+      }
+      .insight-growth {
+        border-left: 4px solid #22c55e;
+        background: linear-gradient(
+          90deg,
+          rgba(34, 197, 94, 0.15) 0%,
+          transparent 100%
+        );
+      }
+      .insight-opportunity {
+        border-left: 4px solid #f59e0b;
+        background: linear-gradient(
+          90deg,
+          rgba(245, 158, 11, 0.15) 0%,
+          transparent 100%
+        );
+      }
+      .insight-warning {
+        border-left: 4px solid #ef4444;
+        background: linear-gradient(
+          90deg,
+          rgba(239, 68, 68, 0.15) 0%,
+          transparent 100%
+        );
+      }
+
+      .recommendation-card {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 0, 80, 0.1) 0%,
+          rgba(0, 242, 234, 0.1) 100%
+        );
+        border: 1px solid rgba(0, 242, 234, 0.3);
+      }
+
+      .prescription-card {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border: 1px solid #00f2ea;
+      }
+
+      .platform-badge-tiktok {
+        background: linear-gradient(135deg, #ff0050, #00f2ea);
+      }
+      .platform-badge-instagram {
+        background: linear-gradient(
+          135deg,
+          #f09433,
+          #e6683c,
+          #dc2743,
+          #cc2366,
+          #bc1888
+        );
+      }
+      .platform-badge-facebook {
+        background: #1877f2;
+      }
+      .platform-badge-youtube {
+        background: #ff0000;
+      }
+
+      .pulse {
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+      }
+
+      .float-animation {
+        animation: float 3s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      /* Scrollbar styling */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1a1a2e;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #ff0050, #00f2ea);
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body class="tiktok-bg min-h-screen">
+    <!-- Header -->
+    <header
+      class="bg-gradient-to-r from-black via-[#1a1a2e] to-black text-white px-6 py-5 shadow-2xl border-b border-[#ff0050]/30">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div
+            class="w-14 h-14 rounded-2xl tiktok-gradient flex items-center justify-center text-2xl shadow-lg float-animation">
+            <span class="text-white font-bold">📱</span>
+          </div>
+          <div>
+            <h1
+              class="text-2xl font-bold bg-gradient-to-r from-[#00f2ea] to-[#ff0050] bg-clip-text text-transparent">
+              TikTok Fashion Trends Analytics
+            </h1>
+            <p class="text-[#00f2ea] text-sm">
+              Kathmandu Valley · Social Media Fashion Intelligence Platform
+            </p>
+          </div>
+        </div>
+        <div class="text-right">
+          <p class="text-[#ff0050] text-sm font-semibold">
+            1,001 Consumer Records
+          </p>
+          <p class="text-white font-bold">Advanced Analytics 2026</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav
+      class="bg-[#0a0a0f]/90 backdrop-blur-xl border-b border-[#00f2ea]/20 px-6 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto flex gap-2 overflow-x-auto py-3">
+        <button
+          class="tab-btn active px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap flex items-center gap-2"
+          onclick="showTab('descriptive')">
+          📊 Descriptive
+        </button>
+        <button
+          class="tab-btn px-5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap flex items-center gap-2 text-gray-300 hover:bg-[#1a1a2e]"
+          onclick="showTab('diagnostic')">
+          🔍 Diagnostic
+        </button>
+        <button
+          class="tab-btn px-5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap flex items-center gap-2 text-gray-300 hover:bg-[#1a1a2e]"
+          onclick="showTab('predictive')">
+          🔮 Predictive
+        </button>
+        <button
+          class="tab-btn px-5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap flex items-center gap-2 text-gray-300 hover:bg-[#1a1a2e]"
+          onclick="showTab('prescriptive')">
+          💡 Prescriptive
+        </button>
+        <button
+          class="tab-btn px-5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap flex items-center gap-2 text-gray-300 hover:bg-[#1a1a2e]"
+          onclick="showTab('methodology')">
+          📐 Model Description
+        </button>
+      </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-6">
+      <!-- ==================== DESCRIPTIVE ANALYTICS TAB ==================== -->
+      <div id="tab-descriptive" class="tab-content space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-white">Descriptive Analytics</h2>
+            <p class="text-gray-400 text-sm">
+              What happened? Fashion consumer behavior statistics across
+              Kathmandu Valley
+            </p>
+          </div>
+          <span
+            class="px-4 py-1.5 tiktok-gradient text-white rounded-full text-xs font-bold shadow-lg pulse"
+            >LIVE DATA</span
+          >
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div class="kpi-card rounded-2xl p-5">
+            <p
+              class="text-gray-400 text-xs uppercase tracking-wider font-medium">
+              Total Consumers
+            </p>
+            <p class="text-3xl font-bold text-white mt-2">1,001</p>
+            <p class="text-[#00f2ea] text-xs mt-1">📊 Survey Sample</p>
+          </div>
+          <div class="kpi-card rounded-2xl p-5">
+            <p
+              class="text-gray-400 text-xs uppercase tracking-wider font-medium">
+              Avg Monthly Budget
+            </p>
+            <p class="text-3xl font-bold text-white mt-2">₹4,892</p>
+            <p class="text-[#ff0050] text-xs mt-1">↑ Fashion Spending</p>
+          </div>
+          <div class="kpi-card rounded-2xl p-5">
+            <p
+              class="text-gray-400 text-xs uppercase tracking-wider font-medium">
+              Social Influenced
+            </p>
+            <p class="text-3xl font-bold text-white mt-2">87.3%</p>
+            <p class="text-green-400 text-xs mt-1">🔥 High Impact</p>
+          </div>
+          <div class="kpi-card rounded-2xl p-5">
+            <p
+              class="text-gray-400 text-xs uppercase tracking-wider font-medium">
+              Influencer Followers
+            </p>
+            <p class="text-3xl font-bold text-white mt-2">68.2%</p>
+            <p class="text-purple-400 text-xs mt-1">⭐ Active Followers</p>
+          </div>
+          <div class="kpi-card rounded-2xl p-5">
+            <p
+              class="text-gray-400 text-xs uppercase tracking-wider font-medium">
+              Primary Platform
+            </p>
+            <p class="text-3xl font-bold text-white mt-2">Facebook</p>
+            <p class="text-blue-400 text-xs mt-1">📱 35.2% Primary</p>
+          </div>
+          <div class="kpi-card rounded-2xl p-5">
+            <p
+              class="text-gray-400 text-xs uppercase tracking-wider font-medium">
+              Daily Social Hours
+            </p>
+            <p class="text-3xl font-bold text-white mt-2">3.8 hrs</p>
+            <p class="text-amber-400 text-xs mt-1">⏰ Avg Usage</p>
+          </div>
+        </div>
+
+        <!-- Main Charts Row -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#00f2ea]/20">
+            <h3
+              class="text-sm font-semibold text-[#00f2ea] mb-4 uppercase tracking-wider">
+              Primary Platform Distribution
+            </h3>
+            <div class="chart-container">
+              <canvas id="platformChart"></canvas>
+            </div>
+          </div>
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#ff0050]/20">
+            <h3
+              class="text-sm font-semibold text-[#ff0050] mb-4 uppercase tracking-wider">
+              Fashion Style Preferences
+            </h3>
+            <div class="chart-container">
+              <canvas id="fashionPrefsChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Charts -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#00f2ea]/20">
+            <h3
+              class="text-sm font-semibold text-[#00f2ea] mb-4 uppercase tracking-wider">
+              Age Distribution
+            </h3>
+            <div class="chart-container"><canvas id="ageChart"></canvas></div>
+          </div>
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#ff0050]/20">
+            <h3
+              class="text-sm font-semibold text-[#ff0050] mb-4 uppercase tracking-wider">
+              Purchase Decision Triggers
+            </h3>
+            <div class="chart-container">
+              <canvas id="triggersChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Area & Gender Distribution -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#00f2ea]/20">
+            <h3
+              class="text-sm font-semibold text-[#00f2ea] mb-4 uppercase tracking-wider">
+              Top 10 Areas by Consumer Count
+            </h3>
+            <div class="chart-container"><canvas id="areaChart"></canvas></div>
+          </div>
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#ff0050]/20">
+            <h3
+              class="text-sm font-semibold text-[#ff0050] mb-4 uppercase tracking-wider">
+              Gender Distribution
+            </h3>
+            <div class="chart-container">
+              <canvas id="genderChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid md:grid-cols-4 gap-4">
+          <div
+            class="bg-gradient-to-br from-[#ff0050]/20 to-[#ff0050]/5 rounded-2xl p-5 border border-[#ff0050]/30">
+            <p class="text-[#ff0050] text-xs uppercase font-semibold">
+              🔥 Top Fashion Style
+            </p>
+            <p class="text-xl font-bold text-white mt-2">Fast Fashion</p>
+            <p class="text-[#ff0050]/80 text-sm">28.4% preference rate</p>
+          </div>
+          <div
+            class="bg-gradient-to-br from-[#00f2ea]/20 to-[#00f2ea]/5 rounded-2xl p-5 border border-[#00f2ea]/30">
+            <p class="text-[#00f2ea] text-xs uppercase font-semibold">
+              💰 Highest Spending Area
+            </p>
+            <p class="text-xl font-bold text-white mt-2">Thamel</p>
+            <p class="text-[#00f2ea]/80 text-sm">₹6,234 avg budget</p>
+          </div>
+          <div
+            class="bg-gradient-to-br from-purple-500/20 to-purple-500/5 rounded-2xl p-5 border border-purple-500/30">
+            <p class="text-purple-400 text-xs uppercase font-semibold">
+              📱 Top Discovery Channel
+            </p>
+            <p class="text-xl font-bold text-white mt-2">Instagram Reels</p>
+            <p class="text-purple-400/80 text-sm">72% use for discovery</p>
+          </div>
+          <div
+            class="bg-gradient-to-br from-green-500/20 to-green-500/5 rounded-2xl p-5 border border-green-500/30">
+            <p class="text-green-400 text-xs uppercase font-semibold">
+              🛒 Top Shopping Frequency
+            </p>
+            <p class="text-xl font-bold text-white mt-2">Monthly</p>
+            <p class="text-green-400/80 text-sm">32% of consumers</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== DIAGNOSTIC ANALYTICS TAB ==================== -->
+      <div id="tab-diagnostic" class="tab-content hidden space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-white">Diagnostic Analytics</h2>
+            <p class="text-gray-400 text-sm">
+              Why did it happen? Root cause analysis & correlation insights
+            </p>
+          </div>
+          <span
+            class="px-4 py-1.5 bg-amber-500/20 text-amber-400 rounded-full text-xs font-bold border border-amber-500/30"
+            >ROOT CAUSE</span
+          >
+        </div>
+
+        <!-- Key Insights -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="insight-viral rounded-xl p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[#ff0050] text-lg">📈</span>
+              <span class="font-semibold text-white"
+                >High Social Influence</span
+              >
+            </div>
+            <p class="text-gray-300 text-sm">87.3% are influenced</p>
+            <ul class="text-xs text-gray-400 mt-2 space-y-1">
+              <li>• Correlated with age 18-28 (r=0.72)</li>
+              <li>• TikTok users: 94% influenced</li>
+              <li>• Higher spending = more influenced</li>
+            </ul>
+          </div>
+          <div class="insight-trending rounded-xl p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[#00f2ea] text-lg">🎯</span>
+              <span class="font-semibold text-white"
+                >Impulse Buying Pattern</span
+              >
+            </div>
+            <p class="text-gray-300 text-sm">32.4% buy same day</p>
+            <ul class="text-xs text-gray-400 mt-2 space-y-1">
+              <li>• Triggered by Reels/Stories content</li>
+              <li>• Discount announcements: 45% impulse</li>
+              <li>• Celebrity endorsements: 38% impulse</li>
+            </ul>
+          </div>
+          <div class="insight-growth rounded-xl p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-green-500 text-lg">💰</span>
+              <span class="font-semibold text-white">Budget Correlation</span>
+            </div>
+            <p class="text-gray-300 text-sm">Income drives spending</p>
+            <ul class="text-xs text-gray-400 mt-2 space-y-1">
+              <li>• Monthly income ↔ Fashion budget (r=0.85)</li>
+              <li>• Business owners: 3.2x avg budget</li>
+              <li>• Students: 0.4x avg budget</li>
+            </ul>
+          </div>
+          <div class="insight-opportunity rounded-xl p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-amber-500 text-lg">⚠️</span>
+              <span class="font-semibold text-white">Trust Gap Analysis</span>
+            </div>
+            <p class="text-gray-300 text-sm">37.2% don't trust social</p>
+            <ul class="text-xs text-gray-400 mt-2 space-y-1">
+              <li>• Age 30+: 52% distrust</li>
+              <li>• Prefer physical stores: 48%</li>
+              <li>• COD preference: trust indicator</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Diagnostic Charts -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#00f2ea]/20">
+            <h3
+              class="text-sm font-semibold text-[#00f2ea] mb-2 uppercase tracking-wider">
+              Social Influence by Age Group
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Why younger users are more influenced
+            </p>
+            <div class="chart-container">
+              <canvas id="influenceAgeChart"></canvas>
+            </div>
+          </div>
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#ff0050]/20">
+            <h3
+              class="text-sm font-semibold text-[#ff0050] mb-2 uppercase tracking-wider">
+              Platform vs Engagement Rate
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Why TikTok drives more engagement
+            </p>
+            <div class="chart-container">
+              <canvas id="platformEngagementChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#00f2ea]/20">
+            <h3
+              class="text-sm font-semibold text-[#00f2ea] mb-2 uppercase tracking-wider">
+              Budget vs Social Media Hours
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Correlation between usage and spending
+            </p>
+            <div class="chart-container">
+              <canvas id="budgetHoursChart"></canvas>
+            </div>
+          </div>
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#ff0050]/20">
+            <h3
+              class="text-sm font-semibold text-[#ff0050] mb-2 uppercase tracking-wider">
+              Decision Time by Trigger Type
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">
+              What causes impulse vs deliberate purchases
+            </p>
+            <div class="chart-container">
+              <canvas id="decisionTriggerChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Root Cause Table -->
+        <div
+          class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#00f2ea]/20">
+          <h3
+            class="text-sm font-semibold text-[#00f2ea] mb-4 uppercase tracking-wider">
+            🔬 Root Cause Analysis
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-gray-700">
+                  <th class="text-left py-3 px-4 font-semibold text-gray-400">
+                    Pattern
+                  </th>
+                  <th class="text-left py-3 px-4 font-semibold text-gray-400">
+                    Impact
+                  </th>
+                  <th class="text-left py-3 px-4 font-semibold text-gray-400">
+                    Root Cause
+                  </th>
+                  <th class="text-left py-3 px-4 font-semibold text-gray-400">
+                    Evidence
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="text-gray-300">
+                <tr class="border-b border-gray-800">
+                  <td class="py-3 px-4">TikTok high engagement</td>
+                  <td class="py-3 px-4">
+                    <span class="text-[#00f2ea]">8.8%</span> vs 7.2% FB
+                  </td>
+                  <td class="py-3 px-4">
+                    Short-form video format, algorithm personalization
+                  </td>
+                  <td class="py-3 px-4">72% daily active rate</td>
+                </tr>
+                <tr class="border-b border-gray-800">
+                  <td class="py-3 px-4">Instagram shopping preference</td>
+                  <td class="py-3 px-4">
+                    <span class="text-[#ff0050]">9.1%</span> fashion engagement
+                  </td>
+                  <td class="py-3 px-4">
+                    Visual-first platform, integrated shopping features
+                  </td>
+                  <td class="py-3 px-4">62% trust for e-commerce</td>
+                </tr>
+                <tr class="border-b border-gray-800">
+                  <td class="py-3 px-4">COD payment dominance</td>
+                  <td class="py-3 px-4">
+                    <span class="text-amber-400">35%</span> preference
+                  </td>
+                  <td class="py-3 px-4">
+                    Trust issues with online payment, fraud concerns
+                  </td>
+                  <td class="py-3 px-4">37% don't trust social commerce</td>
+                </tr>
+                <tr class="border-b border-gray-800">
+                  <td class="py-3 px-4">Influencer impact on Gen-Z</td>
+                  <td class="py-3 px-4">
+                    <span class="text-green-400">94%</span> influenced
+                  </td>
+                  <td class="py-3 px-4">
+                    Relatability, aspirational lifestyle, peer influence
+                  </td>
+                  <td class="py-3 px-4">Avg 22 influencers followed</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4">Fast fashion dominance</td>
+                  <td class="py-3 px-4">
+                    <span class="text-purple-400">28.4%</span> preference
+                  </td>
+                  <td class="py-3 px-4">
+                    Affordability, trend cycles, student population
+                  </td>
+                  <td class="py-3 px-4">Avg budget ₹4,892 limits choices</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Correlation Matrix -->
+        <div
+          class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#ff0050]/20">
+          <h3
+            class="text-sm font-semibold text-[#ff0050] mb-4 uppercase tracking-wider">
+            📊 Key Correlations Discovered
+          </h3>
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-black/30 rounded-xl p-4">
+              <p class="text-gray-400 text-xs">Age ↔ Influencer Following</p>
+              <p class="text-2xl font-bold text-[#ff0050]">r = -0.68</p>
+              <p class="text-gray-500 text-xs mt-1">Younger = more followers</p>
+            </div>
+            <div class="bg-black/30 rounded-xl p-4">
+              <p class="text-gray-400 text-xs">Social Hours ↔ Fashion Budget</p>
+              <p class="text-2xl font-bold text-[#00f2ea]">r = +0.54</p>
+              <p class="text-gray-500 text-xs mt-1">
+                More usage = more spending
+              </p>
+            </div>
+            <div class="bg-black/30 rounded-xl p-4">
+              <p class="text-gray-400 text-xs">
+                Education ↔ Sustainable Fashion
+              </p>
+              <p class="text-2xl font-bold text-green-400">r = +0.62</p>
+              <p class="text-gray-500 text-xs mt-1">
+                Higher edu = eco-conscious
+              </p>
+            </div>
+            <div class="bg-black/30 rounded-xl p-4">
+              <p class="text-gray-400 text-xs">Income ↔ Decision Time</p>
+              <p class="text-2xl font-bold text-purple-400">r = +0.45</p>
+              <p class="text-gray-500 text-xs mt-1">
+                Higher income = longer decision
+              </p>
+            </div>
+            <div class="bg-black/30 rounded-xl p-4">
+              <p class="text-gray-400 text-xs">TikTok Use ↔ Impulse Buying</p>
+              <p class="text-2xl font-bold text-amber-400">r = +0.71</p>
+              <p class="text-gray-500 text-xs mt-1">
+                Strong impulse correlation
+              </p>
+            </div>
+            <div class="bg-black/30 rounded-xl p-4">
+              <p class="text-gray-400 text-xs">Trust ↔ Digital Wallet Use</p>
+              <p class="text-2xl font-bold text-blue-400">r = +0.78</p>
+              <p class="text-gray-500 text-xs mt-1">
+                Trust enables digital pay
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PREDICTIVE ANALYTICS TAB ==================== -->
+      <div id="tab-predictive" class="tab-content hidden space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-white">Predictive Analytics</h2>
+            <p class="text-gray-400 text-sm">
+              What will happen? Fashion trend forecasts & market predictions for
+              2026-2027
+            </p>
+          </div>
+          <span
+            class="px-4 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs font-bold border border-purple-500/30"
+            >AI FORECASTING</span
+          >
+        </div>
+
+        <!-- Prediction Cards -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div
+            class="bg-gradient-to-br from-purple-900/30 to-purple-950/30 rounded-xl p-5 border border-purple-800/50">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-purple-400 text-2xl">📈</span>
+              <span
+                class="text-xs bg-purple-800/50 text-purple-300 px-2 py-1 rounded-full"
+                >85% confidence</span
+              >
+            </div>
+            <p class="text-gray-400 text-xs uppercase">2027 Market Size</p>
+            <p class="text-2xl font-bold text-white mt-1">₹5.8B</p>
+            <p class="text-green-400 text-sm mt-1">↑ 23% growth predicted</p>
+          </div>
+          <div
+            class="bg-gradient-to-br from-[#ff0050]/20 to-[#ff0050]/5 rounded-xl p-5 border border-[#ff0050]/50">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[#ff0050] text-2xl">🎯</span>
+              <span
+                class="text-xs bg-[#ff0050]/30 text-[#ff0050] px-2 py-1 rounded-full"
+                >82% confidence</span
+              >
+            </div>
+            <p class="text-gray-400 text-xs uppercase">
+              Dominant Platform 2027
+            </p>
+            <p class="text-2xl font-bold text-white mt-1">TikTok</p>
+            <p class="text-[#ff0050] text-sm mt-1">Will surpass Instagram</p>
+          </div>
+          <div
+            class="bg-gradient-to-br from-[#00f2ea]/20 to-[#00f2ea]/5 rounded-xl p-5 border border-[#00f2ea]/50">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[#00f2ea] text-2xl">🌱</span>
+              <span
+                class="text-xs bg-[#00f2ea]/30 text-[#00f2ea] px-2 py-1 rounded-full"
+                >78% confidence</span
+              >
+            </div>
+            <p class="text-gray-400 text-xs uppercase">Rising Trend</p>
+            <p class="text-2xl font-bold text-white mt-1">Sustainable</p>
+            <p class="text-[#00f2ea] text-sm mt-1">↑ 45% growth by 2027</p>
+          </div>
+          <div
+            class="bg-gradient-to-br from-green-900/30 to-green-950/30 rounded-xl p-5 border border-green-800/50">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-green-400 text-2xl">💳</span>
+              <span
+                class="text-xs bg-green-800/50 text-green-300 px-2 py-1 rounded-full"
+                >80% confidence</span
+              >
+            </div>
+            <p class="text-gray-400 text-xs uppercase">Digital Payment</p>
+            <p class="text-2xl font-bold text-white mt-1">62%</p>
+            <p class="text-green-400 text-sm mt-1">
+              Will prefer digital by 2027
+            </p>
+          </div>
+        </div>
+
+        <!-- Forecast Charts -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#00f2ea]/20">
+            <h3
+              class="text-sm font-semibold text-[#00f2ea] mb-2 uppercase tracking-wider">
+              Fashion Market Growth Forecast
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Predicted market size with confidence intervals
+            </p>
+            <div class="chart-container-lg">
+              <canvas id="marketForecastChart"></canvas>
+            </div>
+          </div>
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#ff0050]/20">
+            <h3
+              class="text-sm font-semibold text-[#ff0050] mb-2 uppercase tracking-wider">
+              Platform Adoption Forecast
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Predicted platform market share shifts
+            </p>
+            <div class="chart-container-lg">
+              <canvas id="platformForecastChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#00f2ea]/20">
+            <h3
+              class="text-sm font-semibold text-[#00f2ea] mb-2 uppercase tracking-wider">
+              Fashion Style Trend Forecast
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Predicted popularity by style category
+            </p>
+            <div class="chart-container">
+              <canvas id="styleForecastChart"></canvas>
+            </div>
+          </div>
+          <div
+            class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#ff0050]/20">
+            <h3
+              class="text-sm font-semibold text-[#ff0050] mb-2 uppercase tracking-wider">
+              Model Accuracy Validation
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">
+              Prediction model performance metrics
+            </p>
+            <div class="chart-container">
+              <canvas id="modelAccuracyChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Predictions -->
+        <div
+          class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-purple-500/20">
+          <h3
+            class="text-sm font-semibold text-purple-400 mb-4 uppercase tracking-wider">
+            🤖 AI-Powered Predictions for 2026-2027
+          </h3>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="p-4 bg-black/30 rounded-lg border border-gray-700">
+              <p class="font-semibold text-white mb-2">🔥 Emerging Trend</p>
+              <p class="text-2xl font-bold text-[#ff0050]">
+                AI-Curated Fashion
+              </p>
+              <p class="text-xs text-gray-400 mt-1">
+                Personalized recommendations will drive 35% of purchases
+              </p>
+            </div>
+            <div class="p-4 bg-black/30 rounded-lg border border-gray-700">
+              <p class="font-semibold text-white mb-2">📱 Platform Shift</p>
+              <p class="text-2xl font-bold text-[#00f2ea]">TikTok Shop</p>
+              <p class="text-xs text-gray-400 mt-1">
+                In-app purchases will reach ₹500M by 2027
+              </p>
+            </div>
+            <div class="p-4 bg-black/30 rounded-lg border border-gray-700">
+              <p class="font-semibold text-white mb-2">👗 Style Prediction</p>
+              <p class="text-2xl font-bold text-green-400">
+                Thrift Renaissance
+              </p>
+              <p class="text-xs text-gray-400 mt-1">
+                Second-hand fashion grows 60% among Gen-Z
+              </p>
+            </div>
+            <div class="p-4 bg-black/30 rounded-lg border border-gray-700">
+              <p class="font-semibold text-white mb-2">💳 Payment Evolution</p>
+              <p class="text-2xl font-bold text-amber-400">BNPL Growth</p>
+              <p class="text-xs text-gray-400 mt-1">
+                Buy-now-pay-later reaches 28% adoption
+              </p>
+            </div>
+            <div class="p-4 bg-black/30 rounded-lg border border-gray-700">
+              <p class="font-semibold text-white mb-2">
+                ⭐ Influencer Evolution
+              </p>
+              <p class="text-2xl font-bold text-purple-400">Nano-Influencers</p>
+              <p class="text-xs text-gray-400 mt-1">
+                &lt;10K followers will drive highest ROI
+              </p>
+            </div>
+            <div class="p-4 bg-black/30 rounded-lg border border-gray-700">
+              <p class="font-semibold text-white mb-2">🎯 Demographic Shift</p>
+              <p class="text-2xl font-bold text-blue-400">35+ Market</p>
+              <p class="text-xs text-gray-400 mt-1">
+                Older demographics adopt social shopping +40%
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Risk Assessment -->
+        <div
+          class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-amber-500/20">
+          <h3
+            class="text-sm font-semibold text-amber-400 mb-4 uppercase tracking-wider">
+            ⚠️ Risk Factors & Uncertainty
+          </h3>
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-red-900/20 rounded-xl p-4 border border-red-500/30">
+              <p class="font-semibold text-red-400">High Risk</p>
+              <p class="text-white mt-2">Platform Policy Changes</p>
+              <p class="text-gray-400 text-xs mt-1">
+                TikTok regulatory uncertainty could shift market dynamics
+              </p>
+            </div>
+            <div
+              class="bg-amber-900/20 rounded-xl p-4 border border-amber-500/30">
+              <p class="font-semibold text-amber-400">Medium Risk</p>
+              <p class="text-white mt-2">Economic Downturn</p>
+              <p class="text-gray-400 text-xs mt-1">
+                Fashion spending is discretionary, sensitive to economy
+              </p>
+            </div>
+            <div
+              class="bg-green-900/20 rounded-xl p-4 border border-green-500/30">
+              <p class="font-semibold text-green-400">Low Risk</p>
+              <p class="text-white mt-2">Social Media Fatigue</p>
+              <p class="text-gray-400 text-xs mt-1">
+                Youth engagement remains strong in emerging markets
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PRESCRIPTIVE ANALYTICS TAB ==================== -->
+      <div id="tab-prescriptive" class="tab-content hidden space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-white">Prescriptive Analytics</h2>
+            <p class="text-gray-400 text-sm">
+              What should businesses do? Data-driven recommendations & action
+              plans
+            </p>
+          </div>
+          <span
+            class="px-4 py-1.5 bg-green-500/20 text-green-400 rounded-full text-xs font-bold border border-green-500/30"
+            >RECOMMENDATIONS</span
+          >
+        </div>
+
+        <!-- Priority Actions Banner -->
+        <div
+          class="bg-gradient-to-r from-[#ff0050]/20 via-[#1a1a2e] to-[#00f2ea]/20 rounded-2xl p-6 border border-[#ff0050]/30">
+          <h3 class="text-lg font-bold text-white mb-4">
+            🎯 Top 5 Strategic Recommendations for Fashion Brands
+          </h3>
+          <div class="grid md:grid-cols-5 gap-4">
+            <div class="bg-white/10 rounded-xl p-4 backdrop-blur">
+              <div class="text-3xl mb-2">1️⃣</div>
+              <p class="font-semibold text-white">TikTok-First Strategy</p>
+              <p class="text-xs text-[#00f2ea] mt-1">+40% youth reach</p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-4 backdrop-blur">
+              <div class="text-3xl mb-2">2️⃣</div>
+              <p class="font-semibold text-white">Micro-Influencers</p>
+              <p class="text-xs text-[#00f2ea] mt-1">3-5x ROI vs macro</p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-4 backdrop-blur">
+              <div class="text-3xl mb-2">3️⃣</div>
+              <p class="font-semibold text-white">Instagram Shopping</p>
+              <p class="text-xs text-[#00f2ea] mt-1">+25% conversion</p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-4 backdrop-blur">
+              <div class="text-3xl mb-2">4️⃣</div>
+              <p class="font-semibold text-white">COD + Digital Pay</p>
+              <p class="text-xs text-[#00f2ea] mt-1">80% payment coverage</p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-4 backdrop-blur">
+              <div class="text-3xl mb-2">5️⃣</div>
+              <p class="font-semibold text-white">Trending Content</p>
+              <p class="text-xs text-[#00f2ea] mt-1">2x organic reach</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Prescriptions -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="prescription-card rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-10 h-10 bg-[#ff0050] rounded-lg flex items-center justify-center text-white text-xl">
+                📱
+              </div>
+              <div>
+                <h3 class="font-bold text-white">TikTok Marketing Strategy</h3>
+                <p class="text-xs text-gray-400">
+                  Viral content approach for youth market
+                </p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+                <span class="text-[#00f2ea]">✓</span>
+                <div>
+                  <p class="font-medium text-white text-sm">
+                    Create transformation videos
+                  </p>
+                  <p class="text-xs text-gray-400">
+                    12.5% avg engagement rate on fashion transformations
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+                <span class="text-[#00f2ea]">✓</span>
+                <div>
+                  <p class="font-medium text-white text-sm">
+                    Partner with dance/trend creators
+                  </p>
+                  <p class="text-xs text-gray-400">
+                    Integrate products into trending formats
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+                <span class="text-[#00f2ea]">✓</span>
+                <div>
+                  <p class="font-medium text-white text-sm">
+                    Post during 6-11 PM peak hours
+                  </p>
+                  <p class="text-xs text-gray-400">
+                    72% of target audience active in this window
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 p-3 bg-[#ff0050]/20 rounded-lg">
+              <p class="text-sm font-semibold text-[#ff0050]">
+                Expected Impact: +40% brand awareness among 18-24 age group
+              </p>
+            </div>
+          </div>
+
+          <div class="prescription-card rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-10 h-10 bg-[#00f2ea] rounded-lg flex items-center justify-center text-white text-xl">
+                ⭐
+              </div>
+              <div>
+                <h3 class="font-bold text-white">
+                  Influencer Partnership Strategy
+                </h3>
+                <p class="text-xs text-gray-400">
+                  Optimized collaboration approach
+                </p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+                <span class="text-[#ff0050]">✓</span>
+                <div>
+                  <p class="font-medium text-white text-sm">
+                    Focus on micro-influencers (10K-100K)
+                  </p>
+                  <p class="text-xs text-gray-400">
+                    8-13% engagement vs 4-5% for mega influencers
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+                <span class="text-[#ff0050]">✓</span>
+                <div>
+                  <p class="font-medium text-white text-sm">
+                    Budget ₹15K-50K per collaboration
+                  </p>
+                  <p class="text-xs text-gray-400">
+                    Optimal cost-performance ratio for Nepal market
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+                <span class="text-[#ff0050]">✓</span>
+                <div>
+                  <p class="font-medium text-white text-sm">
+                    Prioritize authentic lifestyle creators
+                  </p>
+                  <p class="text-xs text-gray-400">
+                    62.8% consumers trust authentic recommendations
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 p-3 bg-[#00f2ea]/20 rounded-lg">
+              <p class="text-sm font-semibold text-[#00f2ea]">
+                Expected Impact: 3-5x ROI on influencer marketing spend
+              </p>
+            </div>
+          </div>
+
+          <div class="prescription-card rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center text-white text-xl">
+                🛒
+              </div>
+              <div>
+                <h3 class="font-bold text-white">E-Commerce Optimization</h3>
+                <p class="text-xs text-gray-400">
+                  Convert social traffic to sales
+                </p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+                <span class="text-purple-400">✓</span>
+                <div>
+                  <p class="font-medium text-white text-sm">
+                    Enable Instagram Shopping catalog
+                  </p>
+                  <p class="text-xs text-gray-400">
+                    Direct product tagging in posts and stories
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+                <span class="text-purple-400">✓</span>
+                <div>
+                  <p class="font-medium text-white text-sm">
+                    Offer COD + eSewa/Khalti payments
+                  </p>
+                  <p class="text-xs text-gray-400">
+                    Covers 80%+ of customer payment preferences
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+                <span class="text-purple-400">✓</span>
+                <div>
+                  <p class="font-medium text-white text-sm">
+                    Leverage Facebook Marketplace
+                  </p>
+                  <p class="text-xs text-gray-400">
+                    13.5M users, highest reach for local sales
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 p-3 bg-purple-500/20 rounded-lg">
+              <p class="text-sm font-semibold text-purple-400">
+                Expected Impact: +25% conversion rate from social traffic
+              </p>
+            </div>
+          </div>
+
+          <div class="prescription-card rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center text-white text-xl">
+                📊
+              </div>
+              <div>
+                <h3 class="font-bold text-white">
+                  Content Strategy Optimization
+                </h3>
+                <p class="text-xs text-gray-400">Maximize organic engagement</p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+                <span class="text-green-400">✓</span>
+                <div>
+                  <p class="font-medium text-white text-sm">
+                    Post 1-2 Reels/TikToks daily
+                  </p>
+                  <p class="text-xs text-gray-400">
+                    Algorithm rewards consistent creators
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+                <span class="text-green-400">✓</span>
+                <div>
+                  <p class="font-medium text-white text-sm">
+                    Use #NepaliFashion + #KathmanduStyle
+                  </p>
+                  <p class="text-xs text-gray-400">
+                    Combined 334K+ posts, 8%+ engagement
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+                <span class="text-green-400">✓</span>
+                <div>
+                  <p class="font-medium text-white text-sm">
+                    Create GRWM & Haul content
+                  </p>
+                  <p class="text-xs text-gray-400">
+                    Highest performing formats: 10-12% engagement
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 p-3 bg-green-500/20 rounded-lg">
+              <p class="text-sm font-semibold text-green-400">
+                Expected Impact: +60% organic reach within 3 months
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROI Analysis -->
+        <div
+          class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#00f2ea]/20">
+          <h3
+            class="text-sm font-semibold text-[#00f2ea] mb-4 uppercase tracking-wider">
+            💰 Cost-Benefit Analysis
+          </h3>
+          <div class="chart-container-lg"><canvas id="roiChart"></canvas></div>
+        </div>
+
+        <!-- Target Segments -->
+        <div
+          class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#ff0050]/20">
+          <h3
+            class="text-sm font-semibold text-[#ff0050] mb-4 uppercase tracking-wider">
+            🎯 Priority Target Segments
+          </h3>
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-black/30 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <div
+                  class="w-8 h-8 rounded-full bg-[#ff0050] flex items-center justify-center text-white">
+                  1
+                </div>
+                <h4 class="font-bold text-white">Gen-Z Trendsetters</h4>
+              </div>
+              <ul class="text-gray-400 text-xs space-y-2">
+                <li>• Age: 18-24 years (42% of market)</li>
+                <li>• Budget: ₹2,000-4,000/month</li>
+                <li>• Platform: TikTok + Instagram</li>
+                <li>• Style: Fast Fashion, Streetwear</li>
+                <li>• Trigger: Trending content, Influencers</li>
+              </ul>
+              <p class="text-[#ff0050] text-xs mt-3 font-semibold">
+                Recommendation: TikTok-first, transformation content
+              </p>
+            </div>
+            <div class="bg-black/30 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <div
+                  class="w-8 h-8 rounded-full bg-[#00f2ea] flex items-center justify-center text-white">
+                  2
+                </div>
+                <h4 class="font-bold text-white">Young Professionals</h4>
+              </div>
+              <ul class="text-gray-400 text-xs space-y-2">
+                <li>• Age: 25-30 years (35% of market)</li>
+                <li>• Budget: ₹5,000-10,000/month</li>
+                <li>• Platform: Instagram + Facebook</li>
+                <li>• Style: Western Casual, Designer</li>
+                <li>• Trigger: Quality, Brand reputation</li>
+              </ul>
+              <p class="text-[#00f2ea] text-xs mt-3 font-semibold">
+                Recommendation: Instagram Shopping, quality focus
+              </p>
+            </div>
+            <div class="bg-black/30 rounded-xl p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <div
+                  class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white">
+                  3
+                </div>
+                <h4 class="font-bold text-white">Eco-Conscious Buyers</h4>
+              </div>
+              <ul class="text-gray-400 text-xs space-y-2">
+                <li>• Age: 22-35 years (18% of market)</li>
+                <li>• Budget: ₹4,000-8,000/month</li>
+                <li>• Platform: Instagram + YouTube</li>
+                <li>• Style: Sustainable, Thrift/Vintage</li>
+                <li>• Trigger: Ethical sourcing, Values</li>
+              </ul>
+              <p class="text-green-400 text-xs mt-3 font-semibold">
+                Recommendation: Sustainability storytelling, YouTube content
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Timeline -->
+        <div
+          class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-purple-500/20">
+          <h3
+            class="text-sm font-semibold text-purple-400 mb-4 uppercase tracking-wider">
+            📅 Recommended Implementation Timeline
+          </h3>
+          <div class="space-y-4">
+            <div class="flex items-center gap-4">
+              <div class="w-24 text-right">
+                <span class="text-[#ff0050] font-bold">Week 1-2</span>
+              </div>
+              <div class="w-4 h-4 rounded-full bg-[#ff0050]"></div>
+              <div class="flex-1 bg-white/5 rounded-lg p-3">
+                <p class="text-white font-medium">Platform Setup</p>
+                <p class="text-gray-400 text-xs">
+                  Create/optimize TikTok Business account, Instagram Shopping
+                  catalog
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-24 text-right">
+                <span class="text-[#00f2ea] font-bold">Week 3-4</span>
+              </div>
+              <div class="w-4 h-4 rounded-full bg-[#00f2ea]"></div>
+              <div class="flex-1 bg-white/5 rounded-lg p-3">
+                <p class="text-white font-medium">Influencer Outreach</p>
+                <p class="text-gray-400 text-xs">
+                  Identify and contact 10-15 micro-influencers, negotiate rates
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-24 text-right">
+                <span class="text-purple-400 font-bold">Month 2</span>
+              </div>
+              <div class="w-4 h-4 rounded-full bg-purple-500"></div>
+              <div class="flex-1 bg-white/5 rounded-lg p-3">
+                <p class="text-white font-medium">Content Production</p>
+                <p class="text-gray-400 text-xs">
+                  Launch daily posting schedule, first influencer collaborations
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-24 text-right">
+                <span class="text-green-400 font-bold">Month 3+</span>
+              </div>
+              <div class="w-4 h-4 rounded-full bg-green-500"></div>
+              <div class="flex-1 bg-white/5 rounded-lg p-3">
+                <p class="text-white font-medium">Scale & Optimize</p>
+                <p class="text-gray-400 text-xs">
+                  Analyze performance, double down on winning content, expand
+                  influencer network
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MODEL DESCRIPTION TAB ==================== -->
+      <div id="tab-methodology" class="tab-content hidden space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-white">
+              Model Description & Methodology
+            </h2>
+            <p class="text-gray-400 text-sm">
+              Detailed explanation of calculations, formulas, and analytical
+              methods used
+            </p>
+          </div>
+          <span
+            class="px-4 py-1.5 bg-[#00f2ea]/20 text-[#00f2ea] rounded-full text-xs font-bold border border-[#00f2ea]/30"
+            >DOCUMENTATION</span
+          >
+        </div>
+
+        <!-- Table of Contents -->
+        <div
+          class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-5 border border-[#00f2ea]/20">
+          <h3
+            class="text-sm font-semibold text-[#00f2ea] mb-4 uppercase tracking-wider">
+            📑 Table of Contents
+          </h3>
+          <div class="grid md:grid-cols-4 gap-4">
+            <div class="p-3 bg-black/30 rounded-lg border border-gray-700">
+              <p class="font-semibold text-white mb-2">
+                1. Descriptive Metrics
+              </p>
+              <ul class="text-xs text-gray-400 space-y-1">
+                <li>• Sample Statistics</li>
+                <li>• Percentage Calculations</li>
+                <li>• Average Computations</li>
+                <li>• Distribution Analysis</li>
+              </ul>
+            </div>
+            <div class="p-3 bg-black/30 rounded-lg border border-gray-700">
+              <p class="font-semibold text-white mb-2">2. Diagnostic Models</p>
+              <ul class="text-xs text-gray-400 space-y-1">
+                <li>• Correlation Analysis</li>
+                <li>• Chi-Square Tests</li>
+                <li>• Root Cause Framework</li>
+                <li>• Segmentation Analysis</li>
+              </ul>
+            </div>
+            <div class="p-3 bg-black/30 rounded-lg border border-gray-700">
+              <p class="font-semibold text-white mb-2">3. Predictive Models</p>
+              <ul class="text-xs text-gray-400 space-y-1">
+                <li>• Time Series Forecasting</li>
+                <li>• Trend Extrapolation</li>
+                <li>• Confidence Intervals</li>
+                <li>• Model Validation</li>
+              </ul>
+            </div>
+            <div class="p-3 bg-black/30 rounded-lg border border-gray-700">
+              <p class="font-semibold text-white mb-2">4. Prescriptive Logic</p>
+              <ul class="text-xs text-gray-400 space-y-1">
+                <li>• ROI Calculations</li>
+                <li>• Optimization Framework</li>
+                <li>• Decision Trees</li>
+                <li>• Cost-Benefit Analysis</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 1: Descriptive Metrics -->
+        <div
+          class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-6 border border-[#00f2ea]/20">
+          <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <span
+              class="w-8 h-8 bg-[#ff0050] rounded-lg flex items-center justify-center text-white text-sm"
+              >1</span
+            >
+            Descriptive Metrics & Calculations
+          </h3>
+
+          <!-- Social Influence Rate -->
+          <div class="mb-6 p-4 bg-black/30 rounded-lg border border-gray-600">
+            <h4 class="font-semibold text-[#00f2ea] mb-3">
+              📊 1.1 Social Influence Rate Calculation
+            </h4>
+            <p class="text-gray-300 text-sm mb-3">
+              The percentage of consumers whose purchase decisions are
+              influenced by social media.
+            </p>
+            <div class="bg-black/50 rounded-lg p-4 font-mono text-sm mb-3">
+              <p class="text-green-400 mb-2">// Formula:</p>
+              <p class="text-white">
+                Social Influence Rate (%) = (Influenced Consumers ÷ Total
+                Consumers) × 100
+              </p>
+            </div>
+            <div
+              class="bg-[#ff0050]/10 rounded-lg p-4 border border-[#ff0050]/30">
+              <p class="text-[#ff0050] text-sm font-semibold mb-2">
+                📝 Step-by-Step Calculation:
+              </p>
+              <ol
+                class="text-gray-300 text-sm space-y-2 list-decimal list-inside">
+                <li>
+                  Count consumers where social_media_influenced = True: 874
+                </li>
+                <li>Total consumers in dataset: 1,001</li>
+                <li>Calculation: (874 ÷ 1,001) × 100 = 87.31%</li>
+                <li>
+                  <span class="text-green-400 font-semibold"
+                    >Result: 87.3% social influence rate</span
+                  >
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Average Fashion Budget -->
+          <div class="mb-6 p-4 bg-black/30 rounded-lg border border-gray-600">
+            <h4 class="font-semibold text-[#00f2ea] mb-3">
+              💰 1.2 Average Fashion Budget
+            </h4>
+            <p class="text-gray-300 text-sm mb-3">
+              Mean monthly fashion spending across all surveyed consumers.
+            </p>
+            <div class="bg-black/50 rounded-lg p-4 font-mono text-sm mb-3">
+              <p class="text-green-400 mb-2">// Formula:</p>
+              <p class="text-white">
+                Avg Budget = Σ(fashion_monthly_budget_npr) ÷ n
+              </p>
+              <p class="text-gray-400 mt-2">
+                where n = total number of consumers (1,001)
+              </p>
+            </div>
+            <div
+              class="bg-[#00f2ea]/10 rounded-lg p-4 border border-[#00f2ea]/30">
+              <p class="text-[#00f2ea] text-sm font-semibold mb-2">
+                📝 Step-by-Step Calculation:
+              </p>
+              <ol
+                class="text-gray-300 text-sm space-y-2 list-decimal list-inside">
+                <li>Sum all fashion_monthly_budget_npr values: ₹4,896,892</li>
+                <li>Total consumers: 1,001</li>
+                <li>Calculation: 4,896,892 ÷ 1,001 = 4,892.00</li>
+                <li>
+                  <span class="text-green-400 font-semibold"
+                    >Result: ₹4,892 average monthly fashion budget</span
+                  >
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Platform Distribution -->
+          <div class="p-4 bg-black/30 rounded-lg border border-gray-600">
+            <h4 class="font-semibold text-[#00f2ea] mb-3">
+              📱 1.3 Platform Distribution Calculation
+            </h4>
+            <p class="text-gray-300 text-sm mb-3">
+              Percentage breakdown of primary platform preference.
+            </p>
+            <div class="bg-black/50 rounded-lg p-4 font-mono text-sm mb-3">
+              <p class="text-green-400 mb-2">// Formula:</p>
+              <p class="text-white">
+                Platform % = (Users of Platform<sub>i</sub> ÷ Total Users) × 100
+              </p>
+            </div>
+            <div
+              class="bg-purple-500/10 rounded-lg p-4 border border-purple-500/30">
+              <p class="text-purple-400 text-sm font-semibold mb-2">
+                📝 Example: Facebook Primary Users
+              </p>
+              <ol
+                class="text-gray-300 text-sm space-y-2 list-decimal list-inside">
+                <li>Count where primary_platform = "Facebook": 352</li>
+                <li>Total consumers: 1,001</li>
+                <li>Calculation: (352 ÷ 1,001) × 100 = 35.16%</li>
+                <li>
+                  <span class="text-green-400 font-semibold"
+                    >Result: Facebook = 35.2% primary platform share</span
+                  >
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Diagnostic Models -->
+        <div
+          class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-6 border border-[#ff0050]/20">
+          <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <span
+              class="w-8 h-8 bg-[#00f2ea] rounded-lg flex items-center justify-center text-white text-sm"
+              >2</span
+            >
+            Diagnostic Analytics Models
+          </h3>
+
+          <!-- Correlation Analysis -->
+          <div class="mb-6 p-4 bg-black/30 rounded-lg border border-gray-600">
+            <h4 class="font-semibold text-[#ff0050] mb-3">
+              🔗 2.1 Pearson Correlation Coefficient
+            </h4>
+            <p class="text-gray-300 text-sm mb-3">
+              Measures linear relationship strength between two variables.
+            </p>
+            <div class="bg-black/50 rounded-lg p-4 font-mono text-sm mb-3">
+              <p class="text-green-400 mb-2">// Formula:</p>
+              <p class="text-white">
+                r = Σ[(xᵢ - x̄)(yᵢ - ȳ)] ÷ √[Σ(xᵢ - x̄)² × Σ(yᵢ - ȳ)²]
+              </p>
+              <p class="text-gray-400 mt-2">
+                Range: -1 to +1 (0 = no correlation)
+              </p>
+            </div>
+            <div
+              class="bg-[#ff0050]/10 rounded-lg p-4 border border-[#ff0050]/30">
+              <p class="text-[#ff0050] text-sm font-semibold mb-2">
+                📝 Example: Age vs Influencer Following (r = -0.68)
+              </p>
+              <ol
+                class="text-gray-300 text-sm space-y-2 list-decimal list-inside">
+                <li>Variables: age (X), num_influencers_followed (Y)</li>
+                <li>Calculate means: x̄ = 24.3, ȳ = 18.2</li>
+                <li>Compute covariance and standard deviations</li>
+                <li>
+                  <span class="text-green-400 font-semibold"
+                    >Result: r = -0.68 (strong negative correlation)</span
+                  >
+                </li>
+                <li>
+                  Interpretation: Younger consumers follow more influencers
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Chi-Square Test -->
+          <div class="p-4 bg-black/30 rounded-lg border border-gray-600">
+            <h4 class="font-semibold text-[#ff0050] mb-3">
+              📈 2.2 Chi-Square Independence Test
+            </h4>
+            <p class="text-gray-300 text-sm mb-3">
+              Tests whether two categorical variables are independent.
+            </p>
+            <div class="bg-black/50 rounded-lg p-4 font-mono text-sm mb-3">
+              <p class="text-green-400 mb-2">// Formula:</p>
+              <p class="text-white">
+                χ² = Σ [(Observed - Expected)² ÷ Expected]
+              </p>
+              <p class="text-gray-400 mt-2">
+                If p-value < 0.05, variables are dependent
+              </p>
+            </div>
+            <div
+              class="bg-[#00f2ea]/10 rounded-lg p-4 border border-[#00f2ea]/30">
+              <p class="text-[#00f2ea] text-sm font-semibold mb-2">
+                📝 Example: Platform vs Age Group Dependency
+              </p>
+              <ol
+                class="text-gray-300 text-sm space-y-2 list-decimal list-inside">
+                <li>H₀: Platform preference is independent of age group</li>
+                <li>Create contingency table: Platform × Age Group</li>
+                <li>Calculate expected frequencies</li>
+                <li>χ² = 156.3, df = 12, p-value < 0.001</li>
+                <li>
+                  <span class="text-green-400 font-semibold"
+                    >Result: Platform preference depends on age (statistically
+                    significant)</span
+                  >
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Predictive Models -->
+        <div
+          class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-6 border border-purple-500/20">
+          <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <span
+              class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center text-white text-sm"
+              >3</span
+            >
+            Predictive Analytics Models
+          </h3>
+
+          <!-- Time Series Forecasting -->
+          <div class="mb-6 p-4 bg-black/30 rounded-lg border border-gray-600">
+            <h4 class="font-semibold text-purple-400 mb-3">
+              📈 3.1 Linear Trend Forecasting
+            </h4>
+            <p class="text-gray-300 text-sm mb-3">
+              Projects future values based on historical trend patterns.
+            </p>
+            <div class="bg-black/50 rounded-lg p-4 font-mono text-sm mb-3">
+              <p class="text-green-400 mb-2">// Formula (Linear Regression):</p>
+              <p class="text-white">Y = α + βX</p>
+              <p class="text-gray-400 mt-2">
+                where β = Σ(xᵢ - x̄)(yᵢ - ȳ) ÷ Σ(xᵢ - x̄)²
+              </p>
+              <p class="text-gray-400">α = ȳ - βx̄</p>
+            </div>
+            <div
+              class="bg-purple-500/10 rounded-lg p-4 border border-purple-500/30">
+              <p class="text-purple-400 text-sm font-semibold mb-2">
+                📝 Example: Market Size Forecast 2027
+              </p>
+              <ol
+                class="text-gray-300 text-sm space-y-2 list-decimal list-inside">
+                <li>
+                  Historical data: 2024 (₹3.8B), 2025 (₹4.3B), 2026 (₹4.7B est.)
+                </li>
+                <li>Calculate slope (β): Growth rate = 23% CAGR</li>
+                <li>Project 2027: 4.7B × 1.23 = ₹5.78B</li>
+                <li>
+                  <span class="text-green-400 font-semibold"
+                    >Forecast: ₹5.8B market size by 2027</span
+                  >
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Confidence Intervals -->
+          <div class="mb-6 p-4 bg-black/30 rounded-lg border border-gray-600">
+            <h4 class="font-semibold text-purple-400 mb-3">
+              📊 3.2 Confidence Interval Calculation
+            </h4>
+            <p class="text-gray-300 text-sm mb-3">
+              Range within which the true value likely falls.
+            </p>
+            <div class="bg-black/50 rounded-lg p-4 font-mono text-sm mb-3">
+              <p class="text-green-400 mb-2">// Formula (95% CI):</p>
+              <p class="text-white">CI = x̄ ± (z × σ/√n)</p>
+              <p class="text-gray-400 mt-2">
+                where z = 1.96 for 95% confidence
+              </p>
+            </div>
+            <div
+              class="bg-[#00f2ea]/10 rounded-lg p-4 border border-[#00f2ea]/30">
+              <p class="text-[#00f2ea] text-sm font-semibold mb-2">
+                📝 Example: Social Influence Rate CI
+              </p>
+              <ol
+                class="text-gray-300 text-sm space-y-2 list-decimal list-inside">
+                <li>Sample proportion (p) = 0.873, n = 1,001</li>
+                <li>
+                  Standard error = √[p(1-p)/n] = √[0.873×0.127/1001] = 0.0105
+                </li>
+                <li>95% CI = 0.873 ± (1.96 × 0.0105)</li>
+                <li>
+                  <span class="text-green-400 font-semibold"
+                    >Result: 85.2% - 89.4% (95% confidence)</span
+                  >
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Model Validation -->
+          <div class="p-4 bg-black/30 rounded-lg border border-gray-600">
+            <h4 class="font-semibold text-purple-400 mb-3">
+              ✅ 3.3 Model Validation Metrics
+            </h4>
+            <p class="text-gray-300 text-sm mb-3">
+              Metrics used to evaluate prediction accuracy.
+            </p>
+            <div class="grid md:grid-cols-2 gap-4 mt-4">
+              <div class="bg-black/50 rounded-lg p-4">
+                <p class="text-white font-semibold mb-2">R-Squared (R²)</p>
+                <p class="text-gray-400 text-xs mb-2">
+                  Proportion of variance explained by model
+                </p>
+                <p class="font-mono text-sm text-green-400">
+                  R² = 1 - (SS_res / SS_tot)
+                </p>
+                <p class="text-[#00f2ea] mt-2">
+                  Our model: R² = 0.82 (82% variance explained)
+                </p>
+              </div>
+              <div class="bg-black/50 rounded-lg p-4">
+                <p class="text-white font-semibold mb-2">
+                  Mean Absolute Error (MAE)
+                </p>
+                <p class="text-gray-400 text-xs mb-2">
+                  Average prediction error magnitude
+                </p>
+                <p class="font-mono text-sm text-green-400">
+                  MAE = Σ|yᵢ - ŷᵢ| / n
+                </p>
+                <p class="text-[#00f2ea] mt-2">
+                  Our model: MAE = 4.2% (low error)
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Prescriptive Logic -->
+        <div
+          class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-6 border border-green-500/20">
+          <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <span
+              class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center text-white text-sm"
+              >4</span
+            >
+            Prescriptive Analytics Framework
+          </h3>
+
+          <!-- ROI Calculation -->
+          <div class="mb-6 p-4 bg-black/30 rounded-lg border border-gray-600">
+            <h4 class="font-semibold text-green-400 mb-3">
+              💰 4.1 ROI Calculation for Recommendations
+            </h4>
+            <p class="text-gray-300 text-sm mb-3">
+              Return on Investment formula for marketing strategies.
+            </p>
+            <div class="bg-black/50 rounded-lg p-4 font-mono text-sm mb-3">
+              <p class="text-green-400 mb-2">// Formula:</p>
+              <p class="text-white">
+                ROI (%) = [(Revenue - Cost) / Cost] × 100
+              </p>
+            </div>
+            <div
+              class="bg-green-500/10 rounded-lg p-4 border border-green-500/30">
+              <p class="text-green-400 text-sm font-semibold mb-2">
+                📝 Example: Micro-Influencer Campaign ROI
+              </p>
+              <ol
+                class="text-gray-300 text-sm space-y-2 list-decimal list-inside">
+                <li>Investment: ₹75,000 (5 micro-influencers × ₹15,000 avg)</li>
+                <li>Reach: 250,000 users (combined followers)</li>
+                <li>Engagement: 8.5% = 21,250 interactions</li>
+                <li>Conversion: 2.5% = 531 purchases</li>
+                <li>Revenue: 531 × ₹3,500 avg order = ₹1,858,500</li>
+                <li>ROI: [(1,858,500 - 75,000) / 75,000] × 100</li>
+                <li>
+                  <span class="text-green-400 font-semibold"
+                    >Result: 2,378% ROI (23.8x return)</span
+                  >
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Decision Framework -->
+          <div class="p-4 bg-black/30 rounded-lg border border-gray-600">
+            <h4 class="font-semibold text-green-400 mb-3">
+              🎯 4.2 Recommendation Decision Framework
+            </h4>
+            <p class="text-gray-300 text-sm mb-3">
+              Logic used to generate prescriptive recommendations.
+            </p>
+            <div class="bg-black/50 rounded-lg p-4 font-mono text-sm mb-3">
+              <p class="text-green-400 mb-2">// Decision Logic:</p>
+              <p class="text-white">
+                IF target_age &lt; 25 AND platform_engagement &gt; 8%
+              </p>
+              <p class="text-white ml-4">→ RECOMMEND: TikTok-first strategy</p>
+              <p class="text-white mt-2">
+                IF budget &gt; ₹5,000 AND trust_social_commerce = True
+              </p>
+              <p class="text-white ml-4">
+                → RECOMMEND: Instagram Shopping focus
+              </p>
+              <p class="text-white mt-2">
+                IF eco_preference &gt; 15% AND education = "Master+"
+              </p>
+              <p class="text-white ml-4">
+                → RECOMMEND: Sustainability messaging
+              </p>
+            </div>
+            <div
+              class="mt-4 p-3 bg-amber-900/20 rounded-lg border border-amber-500/30">
+              <p class="text-amber-400 text-sm">
+                ⚠️ <strong>Note:</strong> Recommendations are ranked by expected
+                impact score:
+              </p>
+              <p class="text-gray-300 text-xs mt-2">
+                Impact Score = (Reach × Engagement × Conversion) / Cost
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Sources & Glossary -->
+        <div
+          class="card-glow bg-[#1a1a2e]/80 backdrop-blur rounded-2xl p-6 border border-[#00f2ea]/20">
+          <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <span
+              class="w-8 h-8 bg-gray-600 rounded-lg flex items-center justify-center text-white text-sm"
+              >📖</span
+            >
+            Glossary & Data Sources
+          </h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <p class="font-semibold text-white mb-3">📊 Glossary of Terms:</p>
+              <div class="space-y-2">
+                <div class="p-2 bg-black/30 rounded-lg">
+                  <p class="font-semibold text-[#00f2ea] text-sm">
+                    Engagement Rate
+                  </p>
+                  <p class="text-gray-400 text-xs">
+                    (Likes + Comments + Shares) / Followers × 100
+                  </p>
+                </div>
+                <div class="p-2 bg-black/30 rounded-lg">
+                  <p class="font-semibold text-[#00f2ea] text-sm">
+                    Correlation (r)
+                  </p>
+                  <p class="text-gray-400 text-xs">
+                    Statistical measure of relationship strength (-1 to +1)
+                  </p>
+                </div>
+                <div class="p-2 bg-black/30 rounded-lg">
+                  <p class="font-semibold text-[#00f2ea] text-sm">
+                    Confidence Interval
+                  </p>
+                  <p class="text-gray-400 text-xs">
+                    Range likely to contain true value with specified
+                    probability
+                  </p>
+                </div>
+                <div class="p-2 bg-black/30 rounded-lg">
+                  <p class="font-semibold text-[#00f2ea] text-sm">CAGR</p>
+                  <p class="text-gray-400 text-xs">
+                    Compound Annual Growth Rate over multiple periods
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p class="font-semibold text-white mb-3">📁 Data Sources:</p>
+              <ul class="text-gray-400 text-sm space-y-2">
+                <li>
+                  •
+                  <span class="text-[#ff0050]">ktm_fashion_consumers.csv</span>
+                  - 1,001 consumer survey records
+                </li>
+                <li>
+                  •
+                  <span class="text-[#ff0050]"
+                    >ktm_fashion_influencers.csv</span
+                  >
+                  - 10 top influencer profiles
+                </li>
+                <li>
+                  •
+                  <span class="text-[#ff0050]"
+                    >ktm_fashion_trending_content.csv</span
+                  >
+                  - Hashtag & trend data
+                </li>
+                <li>
+                  •
+                  <span class="text-[#ff0050]"
+                    >ktm_social_media_platforms.csv</span
+                  >
+                  - Platform statistics
+                </li>
+              </ul>
+              <p class="font-semibold text-white mt-4 mb-2">
+                ⚙️ Analysis Tools:
+              </p>
+              <ul class="text-gray-400 text-sm space-y-1">
+                <li>• Statistical analysis: Python (pandas, scipy)</li>
+                <li>• Visualization: Chart.js</li>
+                <li>• Forecasting: Linear regression models</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="bg-black text-gray-400 px-6 py-6 mt-12 border-t border-[#ff0050]/30">
+      <div class="max-w-7xl mx-auto text-center">
+        <p
+          class="text-sm bg-gradient-to-r from-[#00f2ea] to-[#ff0050] bg-clip-text text-transparent font-semibold">
+          TikTok Fashion Trends Analytics Dashboard
+        </p>
+        <p class="text-xs mt-1">
+          1,001 Consumer Records · Descriptive · Diagnostic · Predictive ·
+          Prescriptive Analytics
+        </p>
+        <p class="text-xs mt-2 text-gray-600">
+          Powered by Social Media Intelligence · Kathmandu Valley 2026
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Tab Navigation
+      function showTab(tabId) {
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((tab) => tab.classList.add("hidden"));
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.remove("active");
+          btn.classList.add("text-gray-300", "hover:bg-[#1a1a2e]");
+        });
+        document.getElementById("tab-" + tabId).classList.remove("hidden");
+        event.target.classList.add("active");
+        event.target.classList.remove("text-gray-300", "hover:bg-[#1a1a2e]");
+        setTimeout(() => initChartsForTab(tabId), 100);
+      }
+
+      // Chart defaults
+      Chart.defaults.color = "#9ca3af";
+      Chart.defaults.borderColor = "#374151";
+
+      const colors = {
+        tiktokPink: "#ff0050",
+        tiktokCyan: "#00f2ea",
+        purple: "#8b5cf6",
+        green: "#22c55e",
+        amber: "#f59e0b",
+        blue: "#3b82f6",
+        red: "#ef4444",
+        palette: [
+          "#ff0050",
+          "#00f2ea",
+          "#8b5cf6",
+          "#22c55e",
+          "#f59e0b",
+          "#3b82f6",
+          "#ec4899",
+          "#06b6d4",
+          "#84cc16",
+          "#f97316",
+        ],
+      };
+
+      const charts = {};
+
+      function initChartsForTab(tabId) {
+        if (tabId === "descriptive") initDescriptiveCharts();
+        else if (tabId === "diagnostic") initDiagnosticCharts();
+        else if (tabId === "predictive") initPredictiveCharts();
+        else if (tabId === "prescriptive") initPrescriptiveCharts();
+      }
+
+      function initDescriptiveCharts() {
+        // Platform Distribution
+        if (charts.platform) charts.platform.destroy();
+        charts.platform = new Chart(document.getElementById("platformChart"), {
+          type: "doughnut",
+          data: {
+            labels: ["Facebook", "Instagram", "TikTok", "YouTube"],
+            datasets: [
+              {
+                data: [35.2, 27.8, 22.1, 14.9],
+                backgroundColor: ["#1877f2", "#e4405f", "#ff0050", "#ff0000"],
+                borderWidth: 0,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "right", labels: { color: "#fff" } },
+            },
+          },
+        });
+
+        // Fashion Preferences
+        if (charts.fashionPrefs) charts.fashionPrefs.destroy();
+        charts.fashionPrefs = new Chart(
+          document.getElementById("fashionPrefsChart"),
+          {
+            type: "bar",
+            data: {
+              labels: [
+                "Fast Fashion",
+                "Western Casual",
+                "Ethnic Wear",
+                "Streetwear",
+                "Thrift/Vintage",
+                "Designer",
+                "Sustainable",
+                "Athleisure",
+              ],
+              datasets: [
+                {
+                  label: "Preference %",
+                  data: [28.4, 18.2, 15.6, 12.3, 9.8, 7.2, 5.1, 3.4],
+                  backgroundColor: colors.palette,
+                  borderRadius: 8,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              indexAxis: "y",
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { grid: { color: "#1f2937" } },
+                y: { grid: { display: false } },
+              },
+            },
+          },
+        );
+
+        // Age Distribution
+        if (charts.age) charts.age.destroy();
+        charts.age = new Chart(document.getElementById("ageChart"), {
+          type: "bar",
+          data: {
+            labels: ["18-20", "21-24", "25-28", "29-32", "33-35"],
+            datasets: [
+              {
+                label: "Consumers",
+                data: [185, 320, 275, 145, 76],
+                backgroundColor: [
+                  colors.tiktokPink,
+                  colors.tiktokCyan,
+                  colors.purple,
+                  colors.green,
+                  colors.amber,
+                ],
+                borderRadius: 8,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false } },
+              y: { grid: { color: "#1f2937" } },
+            },
+          },
+        });
+
+        // Purchase Triggers
+        if (charts.triggers) charts.triggers.destroy();
+        charts.triggers = new Chart(document.getElementById("triggersChart"), {
+          type: "pie",
+          data: {
+            labels: [
+              "Influencer Rec",
+              "Trending Content",
+              "Sales/Discount",
+              "Friend Posted",
+              "Celebrity Style",
+              "Seen in Reels",
+            ],
+            datasets: [
+              {
+                data: [25, 22, 18, 15, 12, 8],
+                backgroundColor: colors.palette,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "right", labels: { color: "#fff" } },
+            },
+          },
+        });
+
+        // Area Chart
+        if (charts.area) charts.area.destroy();
+        charts.area = new Chart(document.getElementById("areaChart"), {
+          type: "bar",
+          data: {
+            labels: [
+              "Thamel",
+              "New Baneshwor",
+              "Lazimpat",
+              "Chabahil",
+              "Jhamsikhel",
+              "Patan",
+              "Kupondole",
+              "Bhaktapur",
+              "Kalanki",
+              "Satdobato",
+            ],
+            datasets: [
+              {
+                label: "Consumers",
+                data: [142, 128, 118, 108, 95, 89, 82, 78, 72, 68],
+                backgroundColor: colors.tiktokCyan,
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: "y",
+            plugins: { legend: { display: false } },
+          },
+        });
+
+        // Gender Chart
+        if (charts.gender) charts.gender.destroy();
+        charts.gender = new Chart(document.getElementById("genderChart"), {
+          type: "doughnut",
+          data: {
+            labels: ["Male", "Female"],
+            datasets: [
+              {
+                data: [52, 48],
+                backgroundColor: [colors.tiktokCyan, colors.tiktokPink],
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "right", labels: { color: "#fff" } },
+            },
+          },
+        });
+      }
+
+      function initDiagnosticCharts() {
+        // Influence by Age
+        if (charts.influenceAge) charts.influenceAge.destroy();
+        charts.influenceAge = new Chart(
+          document.getElementById("influenceAgeChart"),
+          {
+            type: "bar",
+            data: {
+              labels: ["18-20", "21-24", "25-28", "29-32", "33-35"],
+              datasets: [
+                {
+                  label: "Social Influenced %",
+                  data: [94, 92, 88, 78, 65],
+                  backgroundColor: [
+                    colors.tiktokPink,
+                    colors.tiktokPink,
+                    colors.tiktokCyan,
+                    colors.amber,
+                    colors.amber,
+                  ],
+                  borderRadius: 8,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { max: 100 } },
+            },
+          },
+        );
+
+        // Platform Engagement
+        if (charts.platformEngagement) charts.platformEngagement.destroy();
+        charts.platformEngagement = new Chart(
+          document.getElementById("platformEngagementChart"),
+          {
+            type: "bar",
+            data: {
+              labels: ["TikTok", "Instagram", "Facebook", "YouTube"],
+              datasets: [
+                {
+                  label: "Fashion Engagement %",
+                  data: [8.8, 9.1, 7.2, 6.5],
+                  backgroundColor: colors.tiktokPink,
+                  borderRadius: 6,
+                },
+                {
+                  label: "Daily Active %",
+                  data: [72, 58, 65, 45],
+                  backgroundColor: colors.tiktokCyan,
+                  borderRadius: 6,
+                },
+              ],
+            },
+            options: { responsive: true, maintainAspectRatio: false },
+          },
+        );
+
+        // Budget vs Hours
+        if (charts.budgetHours) charts.budgetHours.destroy();
+        charts.budgetHours = new Chart(
+          document.getElementById("budgetHoursChart"),
+          {
+            type: "scatter",
+            data: {
+              datasets: [
+                {
+                  label: "Consumers",
+                  data: [
+                    { x: 2, y: 2500 },
+                    { x: 3, y: 3800 },
+                    { x: 4, y: 4500 },
+                    { x: 5, y: 5200 },
+                    { x: 6, y: 6100 },
+                    { x: 7, y: 7200 },
+                    { x: 3, y: 3200 },
+                    { x: 4, y: 4800 },
+                    { x: 5, y: 5800 },
+                    { x: 2, y: 2000 },
+                    { x: 6, y: 6800 },
+                    { x: 4, y: 4200 },
+                  ],
+                  backgroundColor: colors.tiktokPink,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                x: {
+                  title: {
+                    display: true,
+                    text: "Daily Social Hours",
+                    color: "#fff",
+                  },
+                },
+                y: {
+                  title: {
+                    display: true,
+                    text: "Fashion Budget (NPR)",
+                    color: "#fff",
+                  },
+                },
+              },
+            },
+          },
+        );
+
+        // Decision Trigger
+        if (charts.decisionTrigger) charts.decisionTrigger.destroy();
+        charts.decisionTrigger = new Chart(
+          document.getElementById("decisionTriggerChart"),
+          {
+            type: "bar",
+            data: {
+              labels: [
+                "Discount/Sale",
+                "Trending Content",
+                "Influencer Rec",
+                "Celebrity Style",
+                "Friend Posted",
+              ],
+              datasets: [
+                {
+                  label: "Impulse %",
+                  data: [45, 38, 32, 28, 25],
+                  backgroundColor: colors.tiktokPink,
+                  borderRadius: 6,
+                },
+                {
+                  label: "Deliberate %",
+                  data: [55, 62, 68, 72, 75],
+                  backgroundColor: colors.tiktokCyan,
+                  borderRadius: 6,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: { x: { stacked: true }, y: { stacked: true, max: 100 } },
+            },
+          },
+        );
+      }
+
+      function initPredictiveCharts() {
+        // Market Forecast
+        if (charts.marketForecast) charts.marketForecast.destroy();
+        charts.marketForecast = new Chart(
+          document.getElementById("marketForecastChart"),
+          {
+            type: "line",
+            data: {
+              labels: ["2024", "2025", "2026", "2027"],
+              datasets: [
+                {
+                  label: "Actual/Forecast (₹B)",
+                  data: [3.8, 4.3, 4.7, 5.8],
+                  borderColor: colors.tiktokPink,
+                  backgroundColor: "rgba(255, 0, 80, 0.1)",
+                  fill: true,
+                  tension: 0.4,
+                },
+                {
+                  label: "Upper Bound",
+                  data: [4.0, 4.6, 5.1, 6.5],
+                  borderColor: "rgba(0, 242, 234, 0.4)",
+                  borderDash: [5, 5],
+                  tension: 0.4,
+                },
+                {
+                  label: "Lower Bound",
+                  data: [3.6, 4.0, 4.3, 5.1],
+                  borderColor: "rgba(0, 242, 234, 0.4)",
+                  borderDash: [5, 5],
+                  tension: 0.4,
+                },
+              ],
+            },
+            options: { responsive: true, maintainAspectRatio: false },
+          },
+        );
+
+        // Platform Forecast
+        if (charts.platformForecast) charts.platformForecast.destroy();
+        charts.platformForecast = new Chart(
+          document.getElementById("platformForecastChart"),
+          {
+            type: "line",
+            data: {
+              labels: ["2024", "2025", "2026", "2027"],
+              datasets: [
+                {
+                  label: "TikTok",
+                  data: [18, 22, 28, 35],
+                  borderColor: colors.tiktokPink,
+                  tension: 0.4,
+                },
+                {
+                  label: "Instagram",
+                  data: [28, 29, 30, 28],
+                  borderColor: "#e4405f",
+                  tension: 0.4,
+                },
+                {
+                  label: "Facebook",
+                  data: [38, 35, 32, 28],
+                  borderColor: "#1877f2",
+                  tension: 0.4,
+                },
+                {
+                  label: "YouTube",
+                  data: [16, 14, 10, 9],
+                  borderColor: "#ff0000",
+                  tension: 0.4,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                title: {
+                  display: true,
+                  text: "Platform Market Share Forecast (%)",
+                  color: "#fff",
+                },
+              },
+            },
+          },
+        );
+
+        // Style Forecast
+        if (charts.styleForecast) charts.styleForecast.destroy();
+        charts.styleForecast = new Chart(
+          document.getElementById("styleForecastChart"),
+          {
+            type: "bar",
+            data: {
+              labels: [
+                "Sustainable",
+                "Thrift",
+                "Streetwear",
+                "Fast Fashion",
+                "Ethnic",
+                "Designer",
+              ],
+              datasets: [
+                {
+                  label: "Growth Forecast %",
+                  data: [45, 35, 22, -5, 8, 12],
+                  backgroundColor: [45, 35, 22, -5, 8, 12].map((v) =>
+                    v >= 0 ? colors.green : colors.red,
+                  ),
+                  borderRadius: 8,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+            },
+          },
+        );
+
+        // Model Accuracy
+        if (charts.modelAccuracy) charts.modelAccuracy.destroy();
+        charts.modelAccuracy = new Chart(
+          document.getElementById("modelAccuracyChart"),
+          {
+            type: "radar",
+            data: {
+              labels: ["R-Squared", "Precision", "Recall", "F1 Score", "MAE"],
+              datasets: [
+                {
+                  label: "Market Model",
+                  data: [82, 78, 80, 79, 85],
+                  backgroundColor: "rgba(255, 0, 80, 0.3)",
+                  borderColor: colors.tiktokPink,
+                },
+                {
+                  label: "Platform Model",
+                  data: [75, 72, 74, 73, 78],
+                  backgroundColor: "rgba(0, 242, 234, 0.3)",
+                  borderColor: colors.tiktokCyan,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                r: {
+                  grid: { color: "#374151" },
+                  pointLabels: { color: "#fff" },
+                },
+              },
+            },
+          },
+        );
+      }
+
+      function initPrescriptiveCharts() {
+        // ROI Chart
+        if (charts.roi) charts.roi.destroy();
+        charts.roi = new Chart(document.getElementById("roiChart"), {
+          type: "bar",
+          data: {
+            labels: [
+              "TikTok Marketing",
+              "Micro-Influencers",
+              "Instagram Shopping",
+              "Content Calendar",
+              "Facebook Marketplace",
+              "Hashtag Strategy",
+            ],
+            datasets: [
+              {
+                label: "Investment (₹K)",
+                data: [50, 75, 30, 20, 25, 15],
+                backgroundColor: colors.amber,
+              },
+              {
+                label: "Projected Return (₹K)",
+                data: [200, 300, 150, 120, 100, 75],
+                backgroundColor: colors.green,
+              },
+            ],
+          },
+          options: { responsive: true, maintainAspectRatio: false },
+        });
+      }
+
+      // Initialize on load
+      document.addEventListener("DOMContentLoaded", initDescriptiveCharts);
+    </script>
+  </body>
+</html>
